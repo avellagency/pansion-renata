@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<footer style="background:#10343F;color:#F8F6F1;padding:96px 24px 32px;font-family:Geologica,system-ui,sans-serif">
+  <div style="max-width:1280px;margin:0 auto;display:flex;flex-direction:column;gap:64px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:40px;font-size:16px;line-height:1.7">
+      <div>
+        <div style="font-family:Petrona,serif;font-weight:700;font-size:24px;margin-bottom:10px">Pansion Frane</div>
+        Dubrovačka 1<br>23250 Pag, {{ t.croatia }}
+      </div>
+      <div style="display:flex;flex-direction:column">
+        <a href="tel:+385915939381" style="color:#F8F6F1;text-decoration:none">+385 91 593 9381</a>
+        <a href="tel:+38523611359" style="color:#F8F6F1;text-decoration:none">+385 23 611 359</a>
+        <a href="mailto:info@hotel-frane.com" style="color:#F8F6F1;text-decoration:none">info@hotel-frane.com</a>
+      </div>
+      <nav style="display:flex;flex-direction:column">
+        <sc-for list="{{ links }}" as="l" hint-placeholder-count="5">
+          <a href="{{ l.href }}" style="color:#F8F6F1;text-decoration:none" style-hover="text-decoration:underline">{{ l.label }}</a>
+        </sc-for>
+      </nav>
+    </div>
+    <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:13px;border-top:1px solid rgba(248,246,241,.2);padding-top:20px">
+      <span>© Pansion Frane, Pag</span>
+      <a href="https://avellagency.online" style="color:#A9B7BA;text-decoration:none">Izrada: Avella Agency</a>
+    </div>
+  </div>
+</footer>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:&quot;100%&quot;,&quot;height&quot;:&quot;420px&quot;},&quot;lang&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;hr&quot;,&quot;en&quot;],&quot;default&quot;:&quot;hr&quot;,&quot;tsType&quot;:&quot;'hr'|'en'&quot;}}">
+const L = {
+  hr: { croatia: 'Hrvatska', links: [['Smještaj', 'smjestaj'], ['Konoba', 'konoba'], ['Plaža i Pag', 'plaza-i-pag'], ['Informacije', 'informacije'], ['Rezervacija', 'rezervacija'], ['Politika privatnosti', 'privatnost']] },
+  en: { croatia: 'Croatia', links: [['Rooms', 'smjestaj'], ['Tavern', 'konoba'], ['Beach & Pag', 'plaza-i-pag'], ['Information', 'informacije'], ['Booking', 'rezervacija'], ['Privacy policy', 'privatnost']] }
+};
+class Component extends DCLogic {
+  renderVals() {
+    const lang = this.props.lang === 'en' ? 'en' : 'hr', t = L[lang], lq = lang === 'en' ? '?lang=en' : '';
+    return { t, links: t.links.map(([label, f]) => ({ label, href: f + '.html' + lq })) };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet><script src="frane-data.js"></script></helmet>
+<div ref="{{ rootRef }}" style="display:flex;flex-direction:column;gap:16px;font-family:Geologica,system-ui,sans-serif;color:#172326">
+  <sc-if value="{{ showFilters }}" hint-placeholder-val="{{ false }}">
+    <div role="group" aria-label="{{ t.filterLabel }}" style="display:flex;flex-wrap:wrap;gap:8px">
+      <sc-for list="{{ filters }}" as="f" hint-placeholder-count="5">
+        <button onClick="{{ f.on }}" aria-pressed="{{ f.active }}" style="font:inherit;font-size:14px;padding:10px 14px;min-height:44px;border-radius:2px;cursor:pointer;border:1px solid #1A6F73;background:{{ f.bg }};color:{{ f.fg }};transition:background .3s,color .3s">{{ f.label }}</button>
+      </sc-for>
+    </div>
+  </sc-if>
+
+  <div style="border:1px solid #BDB3A3;background:#EFEBE3;overflow:hidden">
+    <sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}">
+      <div style="padding:40px 24px 0;display:flex;flex-direction:column">
+        <div style="display:flex;align-items:flex-end;justify-content:center">
+          <div style="display:flex;flex-direction:column;width:210px;margin-right:-1px">
+            <div style="height:30px;background:#B24A26;clip-path:polygon(6% 0,94% 0,100% 100%,0 100%)"></div>
+            <div style="background:#FBFAF7;border:1px solid #BDB3A3;padding:16px 10px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px 6px">
+              <sc-for list="{{ annex }}" as="u" hint-placeholder-count="6">
+                <button onClick="{{ u.pick }}" onMouseEnter="{{ u.hover }}" onMouseLeave="{{ unhover }}" onFocus="{{ u.hover }}" onBlur="{{ unhover }}" aria-label="{{ u.aria }}" aria-pressed="{{ u.sel }}" aria-disabled="{{ u.disabled }}" style="all:unset;cursor:{{ u.cursor }};display:flex;flex-direction:column;align-items:center;gap:4px;opacity:{{ u.op }};transition:opacity .3s">
+                  <span style="display:block;width:38px;height:52px;border:3px solid #FBFAF7;outline:1px solid #BDB3A3;background:{{ u.glass }};box-shadow:{{ u.glow }};transition:background .4s,box-shadow .4s"></span>
+                  <span style="width:52px;height:12px;border-top:2px solid #BDB3A3;background:repeating-linear-gradient(90deg,#BDB3A3 0 2px,transparent 2px 7px)"></span>
+                  <span style="font-size:12px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums;color:{{ u.numFg }}">{{ u.num }}</span>
+                </button>
+              </sc-for>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;width:540px;margin-right:60px">
+            <div style="height:40px;background:#B24A26;clip-path:polygon(18% 0,82% 0,100% 100%,0 100%);margin:0 -8px"></div>
+            <sc-for list="{{ floorsWide }}" as="fl" hint-placeholder-count="4">
+              <div role="group" aria-label="{{ fl.label }}" style="background:#FBFAF7;border:1px solid #BDB3A3;border-top:0;padding:14px 10px 0;display:flex;justify-content:center;gap:8px;position:relative">
+                <span aria-hidden="true" style="position:absolute;right:-60px;top:26px;font-size:11px;color:#1A6F73;font-weight:500;width:54px">{{ fl.label }}</span>
+                <sc-for list="{{ fl.units }}" as="u" hint-placeholder-count="8">
+                  <button onClick="{{ u.pick }}" onMouseEnter="{{ u.hover }}" onMouseLeave="{{ unhover }}" onFocus="{{ u.hover }}" onBlur="{{ unhover }}" aria-label="{{ u.aria }}" aria-pressed="{{ u.sel }}" aria-disabled="{{ u.disabled }}" style="all:unset;cursor:{{ u.cursor }};display:flex;flex-direction:column;align-items:center;gap:4px;width:56px;opacity:{{ u.op }};transition:opacity .3s">
+                    <span style="display:block;width:36px;height:50px;border:3px solid #FBFAF7;outline:1px solid #BDB3A3;background:{{ u.glass }};box-shadow:{{ u.glow }};transition:background .4s,box-shadow .4s"></span>
+                    <span style="width:54px;height:12px;border-top:2px solid {{ u.rail }};background:{{ u.balusters }}"></span>
+                    <span style="font-size:12px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums;color:{{ u.numFg }}">{{ u.num }}</span>
+                  </button>
+                </sc-for>
+              </div>
+            </sc-for>
+            <div style="background:#FBFAF7;border:1px solid #BDB3A3;border-top:0;padding:10px;text-align:center;font-family:Petrona,serif;font-size:14px;color:#B24A26">Konoba Frane</div>
+          </div>
+        </div>
+        <div style="height:22px;background:#E7E1D6;margin:0 -24px"></div>
+        <div style="height:40px;background:repeating-linear-gradient(180deg,#1A6F73 0 9px,#227c80 9px 11px);margin:0 -24px"></div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ compact }}" hint-placeholder-val="{{ false }}">
+      <div style="padding:24px 8px 0;display:flex;flex-direction:column">
+        <div style="padding-left:22px"><div style="height:24px;background:#B24A26;clip-path:polygon(10% 0,90% 0,100% 100%,0 100%);margin:0 -6px"></div></div>
+        <sc-for list="{{ floorsCompact }}" as="fl" hint-placeholder-count="4">
+          <div style="display:flex">
+            <span aria-hidden="true" style="width:22px;flex:none;font-size:11px;font-weight:600;color:#1A6F73;padding-top:12px">{{ fl.short }}</span>
+            <div role="group" aria-label="{{ fl.label }}" style="flex:1;min-width:0;background:#FBFAF7;border:1px solid #BDB3A3;border-top:0;padding:10px 4px 0;display:flex;justify-content:center;gap:3px">
+              <sc-for list="{{ fl.units }}" as="u" hint-placeholder-count="8">
+                <button onClick="{{ u.pick }}" aria-label="{{ u.aria }}" aria-pressed="{{ u.sel }}" aria-disabled="{{ u.disabled }}" style="all:unset;cursor:{{ u.cursor }};flex:1 1 0;min-width:0;max-width:64px;display:flex;flex-direction:column;align-items:center;gap:3px;padding-bottom:6px;opacity:{{ u.op }};transition:opacity .3s">
+                  <span style="display:block;width:68%;aspect-ratio:2/3;border:2px solid #FBFAF7;outline:1px solid #BDB3A3;background:{{ u.glass }};box-shadow:{{ u.glow }};transition:background .4s,box-shadow .4s"></span>
+                  <span style="width:100%;height:8px;border-top:2px solid {{ u.rail }};background:{{ u.balusters }}"></span>
+                  <span style="font-size:11px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums;color:{{ u.numFg }}">{{ u.short }}</span>
+                </button>
+              </sc-for>
+            </div>
+          </div>
+        </sc-for>
+        <div style="padding-left:22px"><div style="background:#FBFAF7;border:1px solid #BDB3A3;border-top:0;padding:8px;text-align:center;font-family:Petrona,serif;font-size:13px;color:#B24A26">Konoba Frane</div></div>
+        <div style="height:16px;background:#E7E1D6;margin:0 -8px"></div>
+        <div style="height:28px;background:repeating-linear-gradient(180deg,#1A6F73 0 9px,#227c80 9px 11px);margin:0 -8px"></div>
+      </div>
+    </sc-if>
+  </div>
+  <p style="margin:0;font-size:13px;color:#4E5A5C;line-height:1.5">{{ note }}</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:&quot;900px&quot;,&quot;height&quot;:&quot;560px&quot;},&quot;lang&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;hr&quot;,&quot;en&quot;],&quot;default&quot;:&quot;hr&quot;,&quot;tsType&quot;:&quot;'hr'|'en'&quot;},&quot;filters&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;},&quot;sel&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;102&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;avail&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;string[] | null&quot;},&quot;onPick&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;(id:string)=&gt;void&quot;},&quot;onHover&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;(id:string)=&gt;void&quot;},&quot;onFilter&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;(k:string)=&gt;void&quot;}}">
+const WIDE = [['3', ['301', '302', '303']], ['2', ['201', '202', '203', '204', '205', '206', '207', '208']], ['1', ['101', '102', '103', '104', '105', '106', '107', '108']], ['P', ['Soba Frane', 'Vedrana', 'AP01', 'AP02']]];
+const ANNEX = ['Studio 1', 'Studio 2', 'Studio 3', 'Studio 4', 'Studio 5', 'Studio 6'];
+const COMPACT = [['3', ['301', '302', '303', 'Studio 1', 'Studio 2', 'Studio 3']], WIDE[1], WIDE[2], ['P', ['Soba Frane', 'Vedrana', 'AP01', 'AP02', 'Studio 4', 'Studio 5', 'Studio 6']]];
+const FILTERS = { all: null, sea: ['sea', 'studio', 'apt'], studio: ['studio'], apt: ['apt'], family: ['family'] };
+const T = {
+  hr: { fl: { 3: '3. kat', 2: '2. kat', 1: '1. kat', P: 'Prizemlje' }, filterLabel: 'Filtriraj jedinice', busy: 'zauzeto',
+    f: [['all', 'Sve'], ['sea', 'Pogled na more'], ['studio', 'Studio'], ['apt', 'Apartman'], ['family', 'Obiteljska']],
+    note: 'Raspored prozora je približan.', legend: ' S1–S6 studiji, FR Soba Frane, VE Vedrana, A1 i A2 apartmani AP01 i AP02.' },
+  en: { fl: { 3: '3rd floor', 2: '2nd floor', 1: '1st floor', P: 'Ground floor' }, filterLabel: 'Filter units', busy: 'booked',
+    f: [['all', 'All'], ['sea', 'Sea view'], ['studio', 'Studio'], ['apt', 'Apartment'], ['family', 'Family']],
+    note: 'Window layout is approximate.', legend: ' S1–S6 studios, FR Soba Frane, VE Vedrana, A1 and A2 apartments AP01 and AP02.' }
+};
+class Component extends DCLogic {
+  state = { hover: null, filter: 'all', wide: true };
+  rootRef = React.createRef();
+  componentDidMount() {
+    const go = () => window.FRANE ? this.forceUpdate() : setTimeout(go, 30); go();
+    this.ro = new ResizeObserver(([e]) => { const wide = e.contentRect.width >= 720; if (wide !== this.state.wide) this.setState({ wide }); });
+    if (this.rootRef.current) this.ro.observe(this.rootRef.current);
+  }
+  componentWillUnmount() { this.ro && this.ro.disconnect(); }
+  unit(id, lang) {
+    const D = window.FRANE, u = D.byId[id], ty = D.TYPES[u.type];
+    const { hover, filter } = this.state, { sel, avail, onPick } = this.props;
+    const allowed = FILTERS[filter], on = !allowed || allowed.includes(u.type), free = !avail || avail.includes(id);
+    const lit = on && free && (hover === id || sel === id);
+    return {
+      num: id, short: D.short(id), sel: sel === id, disabled: free ? undefined : 'true',
+      aria: `${D.label(id, lang)}, ${ty[lang].name.toLowerCase()}${free ? '' : ', ' + T[lang].busy}`,
+      op: on && free ? 1 : 0.25, cursor: free ? 'pointer' : 'not-allowed',
+      glass: lit ? '#F3C77A' : '#2B5560', glow: lit ? 'inset 0 0 14px 4px rgba(255,236,190,.9)' : 'none',
+      rail: ty.balcony ? '#BDB3A3' : 'transparent',
+      balusters: ty.balcony ? 'repeating-linear-gradient(90deg,#BDB3A3 0 2px,transparent 2px 7px)' : 'transparent',
+      numFg: sel === id ? '#B24A26' : '#172326',
+      pick: () => free && onPick && onPick(id),
+      hover: () => { this.setState({ hover: id }); this.props.onHover && this.props.onHover(id); }
+    };
+  }
+  renderVals() {
+    const lang = this.props.lang === 'en' ? 'en' : 'hr', t = T[lang];
+    const { wide, filter } = this.state;
+    const base = { t, wide, compact: !wide, showFilters: !!this.props.filters, note: t.note + (wide ? '' : t.legend) };
+    if (!window.FRANE) return base;
+    const fl = ([k, ids]) => ({ label: t.fl[k], short: k, units: ids.map(id => this.unit(id, lang)) });
+    return {
+      ...base,
+      filters: t.f.map(([k, label]) => ({ label, active: filter === k, bg: filter === k ? '#1A6F73' : 'transparent', fg: filter === k ? '#fff' : '#1A6F73', on: () => { this.setState({ filter: k }); this.props.onFilter && this.props.onFilter(k); } })),
+      floorsWide: WIDE.map(fl), annex: ANNEX.map(id => this.unit(id, lang)), floorsCompact: COMPACT.map(fl),
+      unhover: () => this.setState({ hover: null })
+    };
+  }
+}
+</script>
+</body>
+</html>

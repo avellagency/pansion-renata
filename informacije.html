@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Informacije i kućni red | Pansion Frane, Pag</title>
+<meta name="description" content="Prijava i odjava, akontacija i otkazivanje, djeca, ljubimci, parking, plaćanje i kontakt Pansiona Frane u Pagu.">
+<link rel="canonical" href="https://hotel-frane.com/informacije.html">
+<link rel="alternate" hreflang="hr" href="https://hotel-frane.com/informacije.html">
+<link rel="alternate" hreflang="en" href="https://hotel-frane.com/informacije.html?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://hotel-frane.com/informacije.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#10343F">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/og.jpg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pansion Frane">
+<meta property="og:locale" content="hr_HR"><meta property="og:locale:alternate" content="en_GB">
+<meta property="og:title" content="Informacije i kućni red | Pansion Frane, Pag">
+<meta property="og:description" content="Prijava i odjava, akontacija i otkazivanje, djeca, ljubimci, parking, plaćanje i kontakt Pansiona Frane u Pagu.">
+<meta property="og:url" content="https://hotel-frane.com/informacije.html">
+<meta property="og:image" content="https://hotel-frane.com/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="geo.region" content="HR-13"><meta name="geo.placename" content="Pag"><meta name="geo.position" content="44.4561184;15.050268"><meta name="ICBM" content="44.4561184, 15.050268">
+<link rel="preconnect" href="https://unpkg.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pansion Frane","item":"https://hotel-frane.com/"},{"@type":"ListItem","position":2,"name":"Informacije i kućni red","item":"https://hotel-frane.com/informacije.html"}]}</script>
+<script>(function(){try{var q=new URLSearchParams(location.search);if(q.get('lang')==='en'){document.documentElement.lang='en';document.title="Information and house rules | Pansion Frane, Pag";var d=document.querySelector('meta[name=description]');d&&d.setAttribute('content',"Check-in and check-out, deposit and cancellation, children, pets, parking, payment and contact for Pansion Frane in Pag.");}}catch(e){}})();</script>
+<script src="./support.js"></script>
+</head>
+<body>
+<noscript><p style="padding:24px;font-family:sans-serif">Pansion Frane, Dubrovačka 1, 23250 Pag, Hrvatska. Tel. +385 91 593 9381, info@hotel-frane.com</p></noscript>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Petrona:wght@500;700&family=Geologica:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F8F6F1;color:#172326;font-family:Geologica,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#1A6F73;text-decoration:none}a:hover{color:#10343F}
+*{box-sizing:border-box}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #B24A26;outline-offset:3px}
+summary::-webkit-details-marker{display:none}
+@keyframes frIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<dc-import name="Header" lang="{{ lang }}" page="info" style="position:sticky;top:0;z-index:20;display:block" hint-size="100%,66px"></dc-import>
+<main style="padding:clamp(56px,8vw,112px) 24px">
+  <div style="max-width:1280px;margin:0 auto;display:flex;flex-direction:column;gap:clamp(64px,8vw,112px)">
+    <div style="display:flex;flex-direction:column;gap:14px;max-width:640px;animation:frIn .8s cubic-bezier(.2,.7,.2,1) both">
+      <h1 style="font-family:Petrona,serif;font-weight:500;font-size:clamp(38px,4.4vw,64px);line-height:1.04;margin:0;color:#10343F">{{ t.h1 }}</h1>
+      <p style="margin:0;font-size:17px;line-height:1.6;font-weight:300">{{ t.lead }}</p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:40px 56px">
+      <sc-for list="{{ rules }}" as="r" hint-placeholder-count="7">
+        <section style="display:flex;flex-direction:column;gap:10px;border-top:1px solid #BDB3A3;padding-top:18px">
+          <h2 style="font-family:Petrona,serif;font-weight:500;font-size:24px;margin:0;color:#10343F">{{ r.h }}</h2>
+          <sc-for list="{{ r.lines }}" as="l" hint-placeholder-count="2"><p style="margin:0;font-size:15px;line-height:1.6">{{ l }}</p></sc-for>
+        </section>
+      </sc-for>
+    </div>
+
+    <section style="display:flex;flex-wrap:wrap;gap:32px 64px">
+      <h2 style="flex:1 1 260px;font-family:Petrona,serif;font-weight:500;font-size:clamp(28px,3vw,40px);margin:0;color:#10343F">{{ t.faqH }}</h2>
+      <div style="flex:2 1 480px;display:flex;flex-direction:column">
+        <sc-for list="{{ faq }}" as="f" hint-placeholder-count="5">
+          <details style="border-bottom:1px solid #BDB3A3">
+            <summary style="list-style:none;cursor:pointer;padding:18px 0;font-size:17px;font-weight:500;display:flex;justify-content:space-between;gap:16px;min-height:44px">{{ f.q }}<span aria-hidden="true" style="color:#1A6F73">+</span></summary>
+            <p style="margin:0 0 18px;font-size:15px;line-height:1.6;max-width:40em">{{ f.a }}</p>
+          </details>
+        </sc-for>
+      </div>
+    </section>
+
+    <section id="kontakt" style="display:flex;flex-wrap:wrap;gap:32px 64px;border-top:1px solid #BDB3A3;padding-top:40px">
+      <div style="flex:1 1 280px;display:flex;flex-direction:column;gap:12px;font-size:16px;line-height:1.7">
+        <h2 style="font-family:Petrona,serif;font-weight:500;font-size:clamp(28px,3vw,40px);margin:0 0 8px;color:#10343F">{{ t.contact }}</h2>
+        <span>Pansion Frane, Dubrovačka 1, 23250 Pag</span>
+        <a href="tel:+385915939381">+385 91 593 9381 · WhatsApp · Viber</a>
+        <a href="tel:+38523611359">+385 23 611 359</a>
+        <a href="mailto:info@hotel-frane.com">info@hotel-frane.com</a>
+      </div>
+      <div style="flex:1.5 1 400px;min-width:0">
+        <sc-if value="{{ mapOn }}" hint-placeholder-val="{{ false }}">
+          <iframe src="https://www.google.com/maps?q=44.4561184,15.050268&amp;z=15&amp;output=embed" title="{{ t.contact }}" loading="lazy" style="width:100%;height:360px;border:1px solid #BDB3A3;display:block"></iframe>
+        </sc-if>
+        <sc-if value="{{ mapOff }}" hint-placeholder-val="{{ true }}">
+          <div style="border:1px solid #BDB3A3;background:#EFEBE3;height:360px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center">
+            <p style="margin:0;font-size:14px;color:#4E5A5C">{{ t.mapNote }}</p>
+            <button onClick="{{ showMap }}" style="border:1px solid #1A6F73;background:transparent;color:#1A6F73;padding:12px 18px;min-height:44px;border-radius:2px;font:inherit;font-weight:500;cursor:pointer">{{ t.mapBtn }}</button>
+          </div>
+        </sc-if>
+      </div>
+    </section>
+  </div>
+</main>
+<dc-import name="Footer" lang="{{ lang }}" hint-size="100%,420px"></dc-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const T = {
+  hr: { h1: 'Informacije', lead: 'Kućni red i uvjeti boravka. Pansion radi cijelu godinu.', faqH: 'Česta pitanja', contact: 'Kontakt',
+    mapNote: 'Karta se učitava s Google Mapsa tek kad je otvorite.', mapBtn: 'Prikaži kartu',
+    rules: [
+      ['Prijava i odjava', ['Prijava od 14:00 [PROVJERITI do koliko sati].', 'Odjava do 10:00.']],
+      ['Akontacija i otkazivanje', ['Rezervacija se potvrđuje akontacijom od 30 %.', 'Kod nedolaska naplaćuje se 100 % iznosa akontacije.', 'Nepotvrđena rezervacija čuva se do 72 sata prije dolaska.']],
+      ['Djeca i pomoćni ležaj', ['Dječji krevetić 3 € po noći [PROVJERITI].', 'Pomoćni ležaj: 3–7 god. 10 €, 8–16 god. 20 €, 17+ 25 € po noći.']],
+      ['Kućni ljubimci', ['[PROVJERITI] 5 € po ljubimcu po noći.']],
+      ['Parking', ['Besplatan parking uz pansion.']],
+      ['Tišina', ['Od 22:00 do 08:00.']],
+      ['Plaćanje', ['Na licu mjesta, gotovinom [PROVJERITI kartice].', 'Podatke kreditnih kartica ne prikupljamo na webu.']]
+    ],
+    faq: [
+      ['Koliko je pansion udaljen od plaže?', 'Deset metara. Plaža je ispred objekta.'],
+      ['Ima li parkinga?', 'Da, parking je besplatan.'],
+      ['Služi li se doručak?', 'Da, na terasi Konobe Frane.'],
+      ['Imaju li sve jedinice klimu?', 'Da. Sve jedinice imaju klimu za grijanje i hlađenje, digitalni TV + SAT, hladnjak, besplatan WiFi i kupaonicu s tušem.'],
+      ['Kako se potvrđuje rezervacija?', 'Nakon upita šaljemo potvrdu i upute za akontaciju od 30 %.']
+    ] },
+  en: { h1: 'Information', lead: 'House rules and terms of stay. The guesthouse is open all year.', faqH: 'Frequently asked questions', contact: 'Contact',
+    mapNote: 'The map loads from Google Maps only when you open it.', mapBtn: 'Show map',
+    rules: [
+      ['Check-in and check-out', ['Check-in from 14:00 [CHECK until when].', 'Check-out by 10:00.']],
+      ['Deposit and cancellation', ['Bookings are confirmed with a 30 % deposit.', 'In case of no-show, 100 % of the deposit is charged.', 'Unconfirmed bookings are held until 72 hours before arrival.']],
+      ['Children and extra beds', ['Baby cot 3 € per night [CHECK].', 'Extra bed: age 3–7 10 €, 8–16 20 €, 17+ 25 € per night.']],
+      ['Pets', ['[CHECK] 5 € per pet per night.']],
+      ['Parking', ['Free parking at the guesthouse.']],
+      ['Quiet hours', ['From 22:00 to 08:00.']],
+      ['Payment', ['On site, in cash [CHECK cards].', 'We do not collect credit card details online.']]
+    ],
+    faq: [
+      ['How far is the beach?', 'Ten metres. The beach is right in front of the house.'],
+      ['Is there parking?', 'Yes, parking is free.'],
+      ['Is breakfast served?', 'Yes, on the terrace of Konoba Frane.'],
+      ['Do all units have air conditioning?', 'Yes. All units have air conditioning for heating and cooling, digital TV + satellite, a fridge, free WiFi and a bathroom with shower.'],
+      ['How is a booking confirmed?', 'After your request we send a confirmation and instructions for the 30 % deposit.']
+    ] }
+};
+class Component extends DCLogic {
+  lang = (typeof location !== 'undefined' && new URLSearchParams(location.search).get('lang') === 'en') ? 'en' : 'hr';
+  state = { map: false };
+  renderVals() {
+    const t = T[this.lang];
+    return { lang: this.lang, t, rules: t.rules.map(([h, lines]) => ({ h, lines })), faq: t.faq.map(([q, a]) => ({ q, a })),
+      mapOn: this.state.map, mapOff: !this.state.map, showMap: () => this.setState({ map: true }) };
+  }
+}
+</script>
+</body>
+</html>

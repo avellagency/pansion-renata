@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rezervacija | Pansion Frane, Pag</title>
+<meta name="description" content="Rezervirajte smještaj izravno: odaberite termin, goste i svoj prozor na pročelju pansiona. Odgovaramo isti dan.">
+<link rel="canonical" href="https://hotel-frane.com/rezervacija.html">
+<link rel="alternate" hreflang="hr" href="https://hotel-frane.com/rezervacija.html">
+<link rel="alternate" hreflang="en" href="https://hotel-frane.com/rezervacija.html?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://hotel-frane.com/rezervacija.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#10343F">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/og.jpg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pansion Frane">
+<meta property="og:locale" content="hr_HR"><meta property="og:locale:alternate" content="en_GB">
+<meta property="og:title" content="Rezervacija | Pansion Frane, Pag">
+<meta property="og:description" content="Rezervirajte smještaj izravno: odaberite termin, goste i svoj prozor na pročelju pansiona. Odgovaramo isti dan.">
+<meta property="og:url" content="https://hotel-frane.com/rezervacija.html">
+<meta property="og:image" content="https://hotel-frane.com/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="geo.region" content="HR-13"><meta name="geo.placename" content="Pag"><meta name="geo.position" content="44.4561184;15.050268"><meta name="ICBM" content="44.4561184, 15.050268">
+<link rel="preconnect" href="https://unpkg.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pansion Frane","item":"https://hotel-frane.com/"},{"@type":"ListItem","position":2,"name":"Rezervacija","item":"https://hotel-frane.com/rezervacija.html"}]}</script>
+<script>(function(){try{var q=new URLSearchParams(location.search);if(q.get('lang')==='en'){document.documentElement.lang='en';document.title="Book direct | Pansion Frane, Pag";var d=document.querySelector('meta[name=description]');d&&d.setAttribute('content',"Book your stay direct: choose dates, guests and your window on the guesthouse facade. We reply the same day.");}}catch(e){}})();</script>
+<script src="./support.js"></script>
+</head>
+<body>
+<noscript><p style="padding:24px;font-family:sans-serif">Pansion Frane, Dubrovačka 1, 23250 Pag, Hrvatska. Tel. +385 91 593 9381, info@hotel-frane.com</p></noscript>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Petrona:wght@500;700&family=Geologica:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="frane-data.js"></script>
+<style>
+body{margin:0;background:#F8F6F1;color:#172326;font-family:Geologica,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#1A6F73;text-decoration:none}a:hover{color:#10343F}
+*{box-sizing:border-box}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #B24A26;outline-offset:3px}
+@keyframes frIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes frSlide{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+@keyframes frDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<dc-import name="Header" lang="{{ lang }}" page="book" style="position:sticky;top:0;z-index:20;display:block" hint-size="100%,66px"></dc-import>
+<main style="padding:clamp(48px,6vw,88px) 24px 120px">
+  <div style="max-width:1280px;margin:0 auto;display:flex;flex-direction:column;gap:40px">
+    <div style="display:flex;flex-direction:column;gap:12px;max-width:640px">
+      <h1 style="font-family:Petrona,serif;font-weight:500;font-size:clamp(38px,4.4vw,60px);line-height:1.04;margin:0;color:#10343F">{{ t.h1 }}</h1>
+      <p style="margin:0;font-size:17px;line-height:1.6;font-weight:300">{{ t.lead }}</p>
+    </div>
+
+    <sc-if value="{{ notDone }}" hint-placeholder-val="{{ true }}">
+      <ol style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px">
+        <sc-for list="{{ steps }}" as="s" hint-placeholder-count="4">
+          <li style="display:flex;flex-direction:column;gap:8px">
+            <span style="height:3px;background:#E7E1D6;position:relative;overflow:hidden"><span style="position:absolute;inset:0;background:#B24A26;transform-origin:left;transform:scaleX({{ s.fill }});transition:transform .6s cubic-bezier(.2,.7,.2,1)"></span></span>
+            <span style="font-size:13px;font-weight:{{ s.weight }};color:{{ s.fg }}">{{ s.n }}. {{ s.label }}</span>
+          </li>
+        </sc-for>
+      </ol>
+    </sc-if>
+
+    <div style="display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start">
+      <div style="flex:2 1 520px;min-width:0;display:flex;flex-direction:column;gap:28px">
+
+        <sc-if value="{{ s1 }}" hint-placeholder-val="{{ true }}">
+          <div style="display:flex;flex-direction:column;gap:20px;animation:frSlide .6s cubic-bezier(.2,.7,.2,1) both">
+            <h2 style="font-family:Petrona,serif;font-weight:500;font-size:30px;margin:0;color:#10343F">{{ t.s1 }}</h2>
+            <dc-import name="Kalendar" lang="{{ lang }}" booked="{{ booked }}" start="{{ start }}" end="{{ end }}" on-pick="{{ pickDay }}" hint-size="100%,380px"></dc-import>
+            <p style="margin:0;font-size:15px">{{ datesTxt }}</p>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ s2 }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-direction:column;gap:24px;animation:frSlide .6s cubic-bezier(.2,.7,.2,1) both">
+            <h2 style="font-family:Petrona,serif;font-weight:500;font-size:30px;margin:0;color:#10343F">{{ t.s2 }}</h2>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:1px solid #BDB3A3;padding-bottom:16px">
+              <span style="font-size:16px">{{ t.adults }}</span>
+              <div style="display:flex;align-items:center;gap:12px">
+                <button onClick="{{ adultsMinus }}" aria-label="{{ t.less }}" style="width:44px;height:44px;border:1px solid #1A6F73;background:transparent;color:#1A6F73;border-radius:2px;font-size:20px;cursor:pointer">−</button>
+                <span style="min-width:24px;text-align:center;font-weight:600;font-size:18px;font-variant-numeric:tabular-nums">{{ adults }}</span>
+                <button onClick="{{ adultsPlus }}" aria-label="{{ t.more }}" style="width:44px;height:44px;border:1px solid #1A6F73;background:transparent;color:#1A6F73;border-radius:2px;font-size:20px;cursor:pointer">+</button>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:12px;border-bottom:1px solid #BDB3A3;padding-bottom:16px">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:16px">
+                <span style="font-size:16px">{{ t.kids }}</span>
+                <button onClick="{{ addKid }}" style="border:1px solid #1A6F73;background:transparent;color:#1A6F73;border-radius:2px;padding:10px 14px;min-height:44px;font:inherit;font-size:14px;cursor:pointer">+ {{ t.addKid }}</button>
+              </div>
+              <sc-for list="{{ kids }}" as="k" hint-placeholder-count="0">
+                <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+                  <label style="display:flex;align-items:center;gap:10px;font-size:15px">{{ k.label }}
+                    <select value="{{ k.age }}" onChange="{{ k.set }}" style="font:inherit;font-size:15px;padding:10px;min-height:44px;border:1px solid #BDB3A3;background:#FBFAF7;border-radius:2px">
+                      <sc-for list="{{ ages }}" as="a" hint-placeholder-count="18"><option value="{{ a.v }}">{{ a.label }}</option></sc-for>
+                    </select>
+                  </label>
+                  <button onClick="{{ k.remove }}" style="border:0;background:transparent;color:#B24A26;font:inherit;font-size:14px;cursor:pointer;min-height:44px">{{ t.remove }}</button>
+                </div>
+              </sc-for>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:14px">
+              <span style="font-weight:600;font-size:16px">{{ t.extras }}</span>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:16px">
+                <span style="font-size:15px">{{ t.pet }}</span>
+                <div style="display:flex;align-items:center;gap:12px">
+                  <button onClick="{{ petMinus }}" aria-label="{{ t.less }}" style="width:44px;height:44px;border:1px solid #1A6F73;background:transparent;color:#1A6F73;border-radius:2px;font-size:20px;cursor:pointer">−</button>
+                  <span style="min-width:24px;text-align:center;font-weight:600;font-variant-numeric:tabular-nums">{{ pet }}</span>
+                  <button onClick="{{ petPlus }}" aria-label="{{ t.more }}" style="width:44px;height:44px;border:1px solid #1A6F73;background:transparent;color:#1A6F73;border-radius:2px;font-size:20px;cursor:pointer">+</button>
+                </div>
+              </div>
+              <label style="display:flex;align-items:center;gap:12px;font-size:15px;min-height:44px;cursor:pointer"><input type="checkbox" checked="{{ cot }}" onChange="{{ toggleCot }}" style="width:20px;height:20px;accent-color:#B24A26">{{ t.cot }}</label>
+              <label style="display:flex;align-items:center;gap:12px;font-size:15px;flex-wrap:wrap">{{ t.bed }}
+                <select value="{{ bed }}" onChange="{{ setBed }}" style="font:inherit;font-size:15px;padding:10px;min-height:44px;border:1px solid #BDB3A3;background:#FBFAF7;border-radius:2px">
+                  <sc-for list="{{ bedOpts }}" as="b" hint-placeholder-count="4"><option value="{{ b.v }}">{{ b.label }}</option></sc-for>
+                </select>
+              </label>
+              <sc-if value="{{ hasHalf }}" hint-placeholder-val="{{ false }}">
+                <label style="display:flex;align-items:center;gap:12px;font-size:15px;min-height:44px;cursor:pointer"><input type="checkbox" checked="{{ half }}" onChange="{{ toggleHalf }}" style="width:20px;height:20px;accent-color:#B24A26">{{ t.half }}</label>
+              </sc-if>
+              <label style="display:flex;align-items:center;gap:12px;font-size:15px;min-height:44px;cursor:pointer"><input type="checkbox" checked="{{ transfer }}" onChange="{{ toggleTransfer }}" style="width:20px;height:20px;accent-color:#B24A26">{{ t.transfer }}</label>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ s3 }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-direction:column;gap:20px;animation:frSlide .6s cubic-bezier(.2,.7,.2,1) both">
+            <h2 style="font-family:Petrona,serif;font-weight:500;font-size:30px;margin:0;color:#10343F">{{ t.s3 }}</h2>
+            <p style="margin:0;font-size:15px">{{ availTxt }}</p>
+            <dc-import name="Fasada" lang="{{ lang }}" filters="{{ false }}" avail="{{ avail }}" sel="{{ unit }}" on-pick="{{ pickUnit }}" hint-size="100%,480px"></dc-import>
+            <div style="display:flex;flex-wrap:wrap;gap:8px">
+              <sc-for list="{{ availList }}" as="u" hint-placeholder-count="8">
+                <button onClick="{{ u.pick }}" aria-pressed="{{ u.sel }}" title="{{ u.name }}" style="min-width:56px;min-height:44px;padding:0 12px;border:1px solid #1A6F73;border-radius:2px;font:inherit;font-weight:600;font-size:15px;font-variant-numeric:tabular-nums;cursor:pointer;background:{{ u.bg }};color:{{ u.fg }}">{{ u.id }}</button>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ s4 }}" hint-placeholder-val="{{ false }}">
+          <form onSubmit="{{ submit }}" novalidate style="display:flex;flex-direction:column;gap:18px;animation:frSlide .6s cubic-bezier(.2,.7,.2,1) both">
+            <h2 style="font-family:Petrona,serif;font-weight:500;font-size:30px;margin:0;color:#10343F">{{ t.s4 }}</h2>
+            <label style="display:flex;flex-direction:column;gap:6px;font-size:14px">{{ t.name }}<input value="{{ name }}" onChange="{{ setName }}" autocomplete="name" required style="font:inherit;font-size:16px;padding:12px;border:1px solid #BDB3A3;background:#FBFAF7;border-radius:2px"></label>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px">
+              <label style="display:flex;flex-direction:column;gap:6px;font-size:14px">{{ t.email }}<input type="email" value="{{ email }}" onChange="{{ setEmail }}" autocomplete="email" required style="font:inherit;font-size:16px;padding:12px;border:1px solid #BDB3A3;background:#FBFAF7;border-radius:2px"></label>
+              <label style="display:flex;flex-direction:column;gap:6px;font-size:14px">{{ t.phone }}<input type="tel" value="{{ phone }}" onChange="{{ setPhone }}" autocomplete="tel" required style="font:inherit;font-size:16px;padding:12px;border:1px solid #BDB3A3;background:#FBFAF7;border-radius:2px"></label>
+            </div>
+            <label style="display:flex;flex-direction:column;gap:6px;font-size:14px">{{ t.note }}<textarea value="{{ note }}" onChange="{{ setNote }}" rows="4" style="font:inherit;font-size:16px;padding:12px;border:1px solid #BDB3A3;background:#FBFAF7;border-radius:2px;resize:vertical"></textarea></label>
+            <label style="display:flex;align-items:flex-start;gap:12px;font-size:14px;line-height:1.5;cursor:pointer"><input type="checkbox" checked="{{ agree }}" onChange="{{ toggleAgree }}" style="width:20px;height:20px;margin-top:1px;flex:none;accent-color:#B24A26"><span>{{ t.agree }} <a href="{{ infoHref }}">{{ t.terms }}</a></span></label>
+            <button type="submit" disabled="{{ sending }}" style="align-self:flex-start;background:#B24A26;color:#fff;border:0;padding:16px 24px;border-radius:2px;font:inherit;font-size:16px;font-weight:500;cursor:pointer;opacity:{{ sendOp }}" style-hover="background:#8f3a1d">{{ sendLabel }}</button>
+          </form>
+        </sc-if>
+
+        <sc-if value="{{ hasErr }}" hint-placeholder-val="{{ false }}">
+          <p role="alert" style="margin:0;color:#B24A26;font-size:15px;font-weight:500">{{ err }}</p>
+        </sc-if>
+
+        <sc-if value="{{ failed }}" hint-placeholder-val="{{ false }}">
+          <div role="alert" style="border:1px solid #B24A26;padding:20px;display:flex;flex-direction:column;gap:14px">
+            <p style="margin:0;font-size:15px;line-height:1.5">{{ t.fail }}</p>
+            <div style="display:flex;flex-wrap:wrap;gap:10px">
+              <a href="{{ waMsg }}" style="background:#B24A26;color:#fff;padding:12px 18px;border-radius:2px;font-weight:500">WhatsApp</a>
+              <a href="viber://chat?number=%2B385915939381" style="border:1px solid #1A6F73;padding:12px 18px;border-radius:2px;font-weight:500">Viber</a>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ showNav }}" hint-placeholder-val="{{ true }}">
+          <div style="display:flex;justify-content:space-between;gap:12px;border-top:1px solid #BDB3A3;padding-top:20px">
+            <button onClick="{{ back }}" disabled="{{ backOff }}" style="border:1px solid #1A6F73;background:transparent;color:#1A6F73;padding:14px 20px;border-radius:2px;font:inherit;font-size:15px;font-weight:500;cursor:pointer;opacity:{{ backOp }}">← {{ t.back }}</button>
+            <sc-if value="{{ notLast }}" hint-placeholder-val="{{ true }}">
+              <button onClick="{{ next }}" style="background:#B24A26;color:#fff;border:0;padding:14px 22px;border-radius:2px;font:inherit;font-size:15px;font-weight:500;cursor:pointer" style-hover="background:#8f3a1d">{{ t.next }} →</button>
+            </sc-if>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ done }}" hint-placeholder-val="{{ false }}">
+          <div role="status" style="display:flex;flex-direction:column;align-items:flex-start;gap:24px;padding:40px 0">
+            <svg width="120" height="120" viewBox="0 0 40 40" fill="none" stroke="#B24A26" stroke-width="0.8" aria-hidden="true">
+              <circle cx="20" cy="20" r="18" pathLength="1" stroke-dasharray="1" style="animation:frDraw 1.2s cubic-bezier(.2,.7,.2,1) both"></circle>
+              <circle cx="31" cy="20" r="4" pathLength="1" stroke-dasharray="1" style="animation:frDraw .6s .3s both"></circle><circle cx="27.8" cy="27.8" r="4" pathLength="1" stroke-dasharray="1" style="animation:frDraw .6s .38s both"></circle><circle cx="20" cy="31" r="4" pathLength="1" stroke-dasharray="1" style="animation:frDraw .6s .46s both"></circle><circle cx="12.2" cy="27.8" r="4" pathLength="1" stroke-dasharray="1" style="animation:frDraw .6s .54s both"></circle><circle cx="9" cy="20" r="4" pathLength="1" stroke-dasharray="1" style="animation:frDraw .6s .62s both"></circle><circle cx="12.2" cy="12.2" r="4" pathLength="1" stroke-dasharray="1" style="animation:frDraw .6s .7s both"></circle><circle cx="20" cy="9" r="4" pathLength="1" stroke-dasharray="1" style="animation:frDraw .6s .78s both"></circle><circle cx="27.8" cy="12.2" r="4" pathLength="1" stroke-dasharray="1" style="animation:frDraw .6s .86s both"></circle><circle cx="20" cy="20" r="3" pathLength="1" stroke-dasharray="1" style="animation:frDraw .6s 1s both"></circle>
+            </svg>
+            <p style="margin:0;font-family:Petrona,serif;font-size:clamp(24px,2.6vw,34px);line-height:1.25;color:#10343F;max-width:22em;animation:frIn .8s 1.2s both">{{ t.ok }}</p>
+          </div>
+        </sc-if>
+      </div>
+
+      <aside style="flex:1 1 300px;position:sticky;top:96px;border:1px solid #BDB3A3;background:#FBFAF7;padding:24px;display:flex;flex-direction:column;gap:14px">
+        <span style="font-family:Petrona,serif;font-size:22px;color:#10343F">{{ t.summary }}</span>
+        <dl style="margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font-size:15px">
+          <sc-for list="{{ summary }}" as="r" hint-placeholder-count="4"><dt style="color:#1A6F73">{{ r.k }}</dt><dd style="margin:0;text-align:right">{{ r.v }}</dd></sc-for>
+        </dl>
+        <div style="border-top:1px solid #BDB3A3;padding-top:14px;display:flex;justify-content:space-between;align-items:baseline;gap:12px">
+          <span style="font-size:14px">{{ t.estimate }}</span>
+          <span style="font-weight:600;font-size:22px;font-variant-numeric:tabular-nums">{{ totalTxt }}</span>
+        </div>
+        <span style="font-size:13px;color:#4E5A5C;line-height:1.5">{{ t.deposit }}</span>
+      </aside>
+    </div>
+
+    <section style="border-top:1px solid #BDB3A3;padding-top:32px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px">
+      <h2 style="font-family:Petrona,serif;font-weight:500;font-size:28px;margin:0;color:#10343F">{{ t.rather }}</h2>
+      <div style="display:flex;flex-wrap:wrap;gap:10px">
+        <a href="tel:+385915939381" style="border:1px solid #1A6F73;padding:12px 18px;border-radius:2px;font-weight:500">{{ t.call }}</a>
+        <a href="{{ waMsg }}" style="border:1px solid #1A6F73;padding:12px 18px;border-radius:2px;font-weight:500">WhatsApp</a>
+        <a href="viber://chat?number=%2B385915939381" style="border:1px solid #1A6F73;padding:12px 18px;border-radius:2px;font-weight:500">Viber</a>
+      </div>
+    </section>
+  </div>
+</main>
+<dc-import name="Footer" lang="{{ lang }}" hint-size="100%,420px"></dc-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+// OVDJE IDE SMOOBU BOOKING ENGINE / CHANNEL MANAGER: dostupnost i cijene tada dolaze iz Smoobua, fasada samo čita dostupnost.
+const T = {
+  hr: { h1: 'Rezervacija', lead: 'Četiri kratka koraka. Upit je besplatan; rezervacija se potvrđuje akontacijom od 30 %.',
+    steps: ['Termin', 'Gosti', 'Jedinica', 'Podaci'], s1: 'Odaberite termin', s2: 'Tko dolazi', s3: 'Odaberite prozor', s4: 'Vaši podaci',
+    adults: 'Odrasli', kids: 'Djeca', addKid: 'Dodaj dijete', child: 'Dijete', age: 'god.', remove: 'Ukloni', less: 'Manje', more: 'Više',
+    extras: 'Dodaci', pet: 'Kućni ljubimci [PROVJERITI]', cot: 'Dječji krevetić', bed: 'Pomoćni ležaj', bedNone: 'Ne treba', half: 'Polupansion', transfer: 'Prijevoz na zahtjev (cijena po dogovoru)',
+    name: 'Ime i prezime', email: 'E-mail', phone: 'Telefon', note: 'Napomena', agree: 'Slažem se s uvjetima rezervacije (akontacija 30 %).', terms: 'Uvjeti',
+    send: 'Pošalji rezervaciju', sending: 'Šaljem…', back: 'Natrag', next: 'Dalje',
+    summary: 'Vaš upit', dates: 'Termin', nights: 'Noći', guests: 'Gosti', unit: 'Jedinica', stay: 'Smještaj', extrasSum: 'Dodaci', estimate: 'Okvirna cijena', ask: 'na upit',
+    deposit: 'Cijene smještaja [UPISATI]. Konačnu cijenu potvrđujemo e-mailom. Plaćanje na licu mjesta.',
+    rather: 'Radije nazovite?', call: 'Nazovite',
+    pickStart: 'Odaberite dan dolaska.', pickEnd: 'Odaberite dan odlaska.', nightsN: n => `${n} ${n === 1 ? 'noć' : n < 5 ? 'noći' : 'noći'}`,
+    eDates: 'Odaberite dolazak i odlazak.', eMin: n => `Najmanji boravak je ${n} noći.`, eBusy: 'Jedinica je zauzeta u dijelu tog termina.', eGuests: 'Za više od pet osoba javite nam se izravno.',
+    eUnit: 'Odaberite jedinicu.', eCap: 'Jedinica nema mjesta za toliko gostiju.', eName: 'Upišite ime.', eEmail: 'Upišite ispravan e-mail.', ePhone: 'Upišite telefon.', eAgree: 'Potrebno je prihvatiti uvjete.',
+    availN: n => `Slobodno za Vaš termin i broj gostiju: ${n}. Zauzeti prozori su ugašeni.`,
+    ok: 'Primili smo Vaš upit. Javit ćemo se s potvrdom i uputama za akontaciju.',
+    fail: 'Upit nije poslan. Pošaljite nam ga porukom; tekst je već pripremljen.',
+    msg: 'Pozdrav, zanima me smještaj u Pansionu Frane.' },
+  en: { h1: 'Booking', lead: 'Four short steps. Enquiries are free; a booking is confirmed with a 30 % deposit.',
+    steps: ['Dates', 'Guests', 'Unit', 'Details'], s1: 'Choose your dates', s2: "Who's coming", s3: 'Choose your window', s4: 'Your details',
+    adults: 'Adults', kids: 'Children', addKid: 'Add child', child: 'Child', age: 'yrs', remove: 'Remove', less: 'Fewer', more: 'More',
+    extras: 'Extras', pet: 'Pets [CHECK]', cot: 'Baby cot', bed: 'Extra bed', bedNone: 'Not needed', half: 'Half board', transfer: 'Transfer on request (price by arrangement)',
+    name: 'Full name', email: 'E-mail', phone: 'Phone', note: 'Note', agree: 'I accept the booking terms (30 % deposit).', terms: 'Terms',
+    send: 'Send booking request', sending: 'Sending…', back: 'Back', next: 'Next',
+    summary: 'Your request', dates: 'Dates', nights: 'Nights', guests: 'Guests', unit: 'Unit', stay: 'Stay', extrasSum: 'Extras', estimate: 'Estimated price', ask: 'on request',
+    deposit: 'Room prices [FILL IN]. We confirm the final price by e-mail. Payment on site.',
+    rather: 'Prefer to call?', call: 'Call',
+    pickStart: 'Pick your arrival day.', pickEnd: 'Pick your departure day.', nightsN: n => `${n} night${n === 1 ? '' : 's'}`,
+    eDates: 'Choose arrival and departure.', eMin: n => `Minimum stay is ${n} nights.`, eBusy: 'The unit is booked for part of those dates.', eGuests: 'For more than five guests, please contact us directly.',
+    eUnit: 'Choose a unit.', eCap: 'This unit does not sleep that many guests.', eName: 'Enter your name.', eEmail: 'Enter a valid e-mail.', ePhone: 'Enter your phone.', eAgree: 'Please accept the terms.',
+    availN: n => `Free for your dates and party size: ${n}. Booked windows are dimmed.`,
+    ok: 'We have received your request. We will be in touch with confirmation and deposit instructions.',
+    fail: 'The request was not sent. Send it to us by message instead; the text is ready.',
+    msg: "Hello, I'm interested in a stay at Pansion Frane." }
+};
+class Component extends DCLogic {
+  q = typeof location !== 'undefined' ? new URLSearchParams(location.search) : new URLSearchParams();
+  lang = this.q.get('lang') === 'en' ? 'en' : 'hr';
+  state = { step: 1, start: null, end: null, adults: 2, kids: [], pet: 0, cot: false, bed: '', half: false, transfer: false,
+    unit: this.q.get('id'), name: '', email: '', phone: '', note: '', agree: false, status: 'idle', err: '' };
+  componentDidMount() {
+    const go = () => {
+      if (!window.FRANE) return setTimeout(go, 30);
+      if (this.state.unit && !window.FRANE.byId[this.state.unit]) this.setState({ unit: null }); else this.forceUpdate();
+    };
+    go();
+  }
+  guests() { return this.state.adults + this.state.kids.length; }
+  fits(id) {
+    const D = window.FRANE, ty = D.TYPES[D.byId[id].type];
+    return ty.max == null || this.guests() <= ty.max + (this.state.bed ? 1 : 0);
+  }
+  validate(step) {
+    const D = window.FRANE, t = T[this.lang], s = this.state;
+    if (step === 1) {
+      if (!s.start || !s.end) return t.eDates;
+      if (D.nights(s.start, s.end) < D.MIN_NIGHTS) return t.eMin(D.MIN_NIGHTS);
+      if (s.unit && !D.isFree(s.unit, s.start, s.end)) return t.eBusy;
+    }
+    if (step === 2 && this.guests() > 5) return t.eGuests;
+    if (step === 3) {
+      if (!s.unit) return t.eUnit;
+      if (!D.isFree(s.unit, s.start, s.end)) return t.eBusy;
+      if (!this.fits(s.unit)) return t.eCap;
+    }
+    if (step === 4) {
+      if (!s.name.trim()) return t.eName;
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s.email)) return t.eEmail;
+      if (s.phone.replace(/\D/g, '').length < 6) return t.ePhone;
+      if (!s.agree) return t.eAgree;
+    }
+    return '';
+  }
+  message() {
+    const D = window.FRANE, s = this.state, t = T[this.lang];
+    const parts = [t.msg];
+    if (s.start && s.end) parts.push(`${t.dates}: ${D.fmt(s.start)} – ${D.fmt(s.end)}`);
+    parts.push(`${t.guests}: ${s.adults} + ${s.kids.length}${s.kids.length ? ' (' + s.kids.join(', ') + ')' : ''}`);
+    if (s.unit) parts.push(`${t.unit}: ${s.unit}`);
+    return parts.join('\n');
+  }
+  submit(e) {
+    e.preventDefault();
+    const err = this.validate(4); if (err) return this.setState({ err });
+    const D = window.FRANE, s = this.state;
+    this.setState({ status: 'sending', err: '' });
+    fetch('https://api.web3forms.com/submit', {
+      method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({
+        access_key: D.WEB3FORMS_KEY, subject: `Nova rezervacija – ${s.unit} – ${D.fmt(s.start)}–${D.fmt(s.end)}`, from_name: 'Pansion Frane web',
+        name: s.name, email: s.email, phone: s.phone, note: s.note, unit: s.unit, arrival: D.fmt(s.start), departure: D.fmt(s.end),
+        adults: s.adults, children: s.kids.join(', '), pets: s.pet, cot: s.cot, extra_bed: s.bed, half_board: s.half, transfer: s.transfer, language: this.lang
+      })
+    }).then(r => r.json()).then(j => this.setState({ status: j.success ? 'ok' : 'fail' })).catch(() => this.setState({ status: 'fail' }));
+  }
+  renderVals() {
+    const lang = this.lang, t = T[lang], s = this.state;
+    const base = { lang, t, s1: true, notDone: true, showNav: true, notLast: true };
+    const D = window.FRANE; if (!D) return base;
+    const set = (k) => (e) => this.setState({ [k]: e.target.value, err: '' });
+    const tog = (k) => () => this.setState(p => ({ [k]: !p[k] }));
+    const n = s.start && s.end ? D.nights(s.start, s.end) : 0;
+    const E = D.EXTRAS;
+    const extrasSum = n * (s.pet * E.pet + (s.cot ? E.cot : 0) + (s.bed ? E.bed[s.bed] : 0));
+    const stayPrice = s.unit && n ? D.price(D.byId[s.unit].type, s.start, s.end) : null;
+    const avail = s.start && s.end ? D.UNITS.filter(u => D.isFree(u.id, s.start, s.end) && this.fits(u.id)).map(u => u.id) : D.UNITS.map(u => u.id);
+    const done = s.status === 'ok';
+    return {
+      ...base,
+      steps: t.steps.map((label, i) => ({ n: i + 1, label, fill: s.step > i ? 1 : 0, weight: s.step === i + 1 ? 600 : 400, fg: s.step >= i + 1 ? '#172326' : '#4E5A5C' })),
+      s1: !done && s.step === 1, s2: !done && s.step === 2, s3: !done && s.step === 3, s4: !done && s.step === 4,
+      done, notDone: !done, showNav: !done, notLast: s.step < 4,
+      backOff: s.step === 1, backOp: s.step === 1 ? 0.35 : 1,
+      back: () => this.setState(p => ({ step: Math.max(1, p.step - 1), err: '' })),
+      next: () => { const err = this.validate(s.step); this.setState(err ? { err } : { step: s.step + 1, err: '' }); },
+      err: s.err, hasErr: !!s.err, failed: s.status === 'fail',
+      // step 1
+      booked: s.unit ? (D.BOOKED_DATES[s.unit] || []) : [], start: s.start, end: s.end,
+      pickDay: iso => {
+        if (!s.start || s.end || iso <= s.start) return this.setState({ start: iso, end: null, err: '' });
+        if (s.unit && !D.isFree(s.unit, s.start, iso)) return this.setState({ err: t.eBusy });
+        this.setState({ end: iso, err: '' });
+      },
+      datesTxt: !s.start ? t.pickStart : !s.end ? `${D.fmt(s.start)} → ${t.pickEnd}` : `${D.fmt(s.start)} → ${D.fmt(s.end)}, ${t.nightsN(n)}`,
+      // step 2
+      adults: s.adults, pet: s.pet, cot: s.cot, bed: s.bed, half: s.half, transfer: s.transfer, hasHalf: E.halfBoard != null,
+      adultsMinus: () => this.setState(p => ({ adults: Math.max(1, p.adults - 1) })), adultsPlus: () => this.setState(p => ({ adults: Math.min(6, p.adults + 1) })),
+      petMinus: () => this.setState(p => ({ pet: Math.max(0, p.pet - 1) })), petPlus: () => this.setState(p => ({ pet: Math.min(3, p.pet + 1) })),
+      addKid: () => this.setState(p => ({ kids: [...p.kids, 5] })),
+      kids: s.kids.map((age, i) => ({ age, label: `${t.child} ${i + 1}`,
+        set: e => this.setState(p => ({ kids: p.kids.map((a, j) => j === i ? +e.target.value : a) })),
+        remove: () => this.setState(p => ({ kids: p.kids.filter((_, j) => j !== i) })) })),
+      ages: Array.from({ length: 18 }, (_, v) => ({ v, label: `${v} ${t.age}` })),
+      bedOpts: [{ v: '', label: t.bedNone }, ...Object.keys(E.bed).map(k => ({ v: k, label: `${k} ${t.age}, ${E.bed[k]} €` }))],
+      setBed: set('bed'), toggleCot: tog('cot'), toggleHalf: tog('half'), toggleTransfer: tog('transfer'),
+      // step 3
+      unit: s.unit, avail, availTxt: t.availN(avail.length),
+      pickUnit: id => this.setState({ unit: id, err: '' }),
+      availList: avail.map(id => ({ id, name: D.TYPES[D.byId[id].type][lang].name, sel: s.unit === id, bg: s.unit === id ? '#1A6F73' : 'transparent', fg: s.unit === id ? '#fff' : '#1A6F73', pick: () => this.setState({ unit: id, err: '' }) })),
+      // step 4
+      name: s.name, email: s.email, phone: s.phone, note: s.note, agree: s.agree,
+      setName: set('name'), setEmail: set('email'), setPhone: set('phone'), setNote: set('note'), toggleAgree: tog('agree'),
+      submit: e => this.submit(e), sending: s.status === 'sending', sendOp: s.status === 'sending' ? 0.6 : 1, sendLabel: s.status === 'sending' ? t.sending : t.send,
+      infoHref: 'informacije.html' + (lang === 'en' ? '?lang=en' : ''),
+      // summary
+      summary: [
+        { k: t.dates, v: s.start && s.end ? `${D.fmt(s.start)} – ${D.fmt(s.end)}` : '–' },
+        { k: t.nights, v: n || '–' },
+        { k: t.guests, v: `${s.adults} + ${s.kids.length}` },
+        { k: t.unit, v: s.unit ? `${s.unit}, ${D.TYPES[D.byId[s.unit].type][lang].name.toLowerCase()}` : '–' },
+        { k: t.stay, v: stayPrice != null ? `${stayPrice} €` : t.ask },
+        { k: t.extrasSum, v: `${extrasSum} €` }
+      ],
+      totalTxt: stayPrice != null ? `${stayPrice + extrasSum} €` : `${t.ask} + ${extrasSum} €`,
+      waMsg: D.wa(this.message())
+    };
+  }
+}
+</script>
+</body>
+</html>

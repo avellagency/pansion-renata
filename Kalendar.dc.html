@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<div style="display:flex;flex-direction:column;gap:16px;font-family:Geologica,system-ui,sans-serif;color:#172326">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+    <button onClick="{{ prev }}" disabled="{{ prevOff }}" aria-label="{{ t.prev }}" style="width:44px;height:44px;border:1px solid #BDB3A3;background:transparent;border-radius:2px;cursor:pointer;font-size:18px;color:#1A6F73;opacity:{{ prevOp }}">‹</button>
+    <span style="font-size:14px;color:#4E5A5C">{{ t.hint }}</span>
+    <button onClick="{{ next }}" aria-label="{{ t.next }}" style="width:44px;height:44px;border:1px solid #BDB3A3;background:transparent;border-radius:2px;cursor:pointer;font-size:18px;color:#1A6F73">›</button>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px 32px">
+    <sc-for list="{{ months }}" as="m" hint-placeholder-count="2">
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div style="font-family:Petrona,serif;font-size:19px;color:#10343F">{{ m.title }}</div>
+        <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:2px;font-size:12px;color:#4E5A5C;text-align:center">
+          <sc-for list="{{ wd }}" as="d" hint-placeholder-count="7"><span style="padding:4px 0">{{ d }}</span></sc-for>
+        </div>
+        <div role="grid" style="display:grid;grid-template-columns:repeat(7,1fr);gap:2px">
+          <sc-for list="{{ m.cells }}" as="c" hint-placeholder-count="35">
+            <button onClick="{{ c.click }}" disabled="{{ c.off }}" aria-label="{{ c.aria }}" aria-pressed="{{ c.edge }}" style="all:unset;box-sizing:border-box;height:40px;display:flex;align-items:center;justify-content:center;font-size:14px;font-variant-numeric:tabular-nums;border-radius:2px;cursor:{{ c.cursor }};background:{{ c.bg }};color:{{ c.fg }};text-decoration:{{ c.deco }};visibility:{{ c.vis }};transition:background .2s" style-focus="outline:2px solid #B24A26;outline-offset:1px">{{ c.d }}</button>
+          </sc-for>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13px">
+    <span style="display:flex;align-items:center;gap:6px"><span style="width:14px;height:14px;border:1px solid #BDB3A3;background:#FBFAF7"></span>{{ t.free }}</span>
+    <span style="display:flex;align-items:center;gap:6px"><span style="width:14px;height:14px;background:#E7E1D6"></span>{{ t.busy }}</span>
+    <span style="display:flex;align-items:center;gap:6px"><span style="width:14px;height:14px;background:#B24A26"></span>{{ t.sel }}</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:&quot;640px&quot;,&quot;height&quot;:&quot;420px&quot;},&quot;lang&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;hr&quot;,&quot;en&quot;],&quot;default&quot;:&quot;hr&quot;,&quot;tsType&quot;:&quot;'hr'|'en'&quot;},&quot;booked&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;string[]&quot;},&quot;start&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;string&quot;},&quot;end&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;string&quot;},&quot;onPick&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;(iso:string)=&gt;void&quot;},&quot;months&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:2,&quot;tsType&quot;:&quot;number&quot;}}">
+const T = {
+  hr: { prev: 'Prethodni mjesec', next: 'Sljedeći mjesec', free: 'Slobodno', busy: 'Zauzeto', sel: 'Odabrano', hintPick: 'Odaberite dolazak pa odlazak', hintView: 'Zauzetost',
+    wd: ['Po', 'Ut', 'Sr', 'Če', 'Pe', 'Su', 'Ne'], months: ['Siječanj', 'Veljača', 'Ožujak', 'Travanj', 'Svibanj', 'Lipanj', 'Srpanj', 'Kolovoz', 'Rujan', 'Listopad', 'Studeni', 'Prosinac'] },
+  en: { prev: 'Previous month', next: 'Next month', free: 'Free', busy: 'Booked', sel: 'Selected', hintPick: 'Pick arrival, then departure', hintView: 'Availability',
+    wd: ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'], months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'] }
+};
+const pad = n => String(n).padStart(2, '0');
+class Component extends DCLogic {
+  state = { offset: 0 };
+  renderVals() {
+    const lang = this.props.lang === 'en' ? 'en' : 'hr', t = T[lang];
+    const booked = this.props.booked || [], { start, end, onPick } = this.props;
+    const now = new Date(), today = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+    const months = [];
+    for (let i = 0; i < (this.props.months || 2); i++) {
+      const first = new Date(now.getFullYear(), now.getMonth() + this.state.offset + i, 1);
+      const y = first.getFullYear(), mo = first.getMonth(), lead = (first.getDay() + 6) % 7, days = new Date(y, mo + 1, 0).getDate();
+      const cells = [];
+      for (let k = 0; k < lead; k++) cells.push({ vis: 'hidden', off: true, d: '' });
+      for (let d = 1; d <= days; d++) {
+        const iso = `${y}-${pad(mo + 1)}-${pad(d)}`;
+        const past = iso < today, isB = booked.includes(iso), edge = iso === start || iso === end;
+        const inR = start && end && iso > start && iso < end;
+        const off = past || isB || !onPick;
+        cells.push({
+          d, vis: 'visible', off: past || isB || !onPick, edge: edge ? 'true' : undefined,
+          aria: `${pad(d)}.${pad(mo + 1)}.${y}${isB ? ', ' + t.busy.toLowerCase() : ''}`,
+          bg: edge ? '#B24A26' : inR ? '#F1DED6' : isB ? '#E7E1D6' : past ? 'transparent' : '#FBFAF7',
+          fg: edge ? '#fff' : past ? '#8C9496' : isB ? '#4E5A5C' : '#172326',
+          deco: isB ? 'line-through' : 'none', cursor: off ? 'default' : 'pointer',
+          click: () => !off && onPick(iso)
+        });
+      }
+      months.push({ title: `${t.months[mo]} ${y}`, cells });
+    }
+    return {
+      t: { ...t, hint: onPick ? t.hintPick : t.hintView }, wd: t.wd, months,
+      prevOff: this.state.offset === 0, prevOp: this.state.offset === 0 ? 0.35 : 1,
+      prev: () => this.setState(s => ({ offset: Math.max(0, s.offset - 1) })),
+      next: () => this.setState(s => ({ offset: s.offset + 1 }))
+    };
+  }
+}
+</script>
+</body>
+</html>
